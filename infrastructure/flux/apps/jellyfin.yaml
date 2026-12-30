@@ -25,6 +25,8 @@ spec:
         runAsUser: 1000
         runAsGroup: 1000
         fsGroup: 1000
+        supplementalGroups:
+        - 992   # GID of /dev/dri/renderD128 on the node
       containers:
       - name: jellyfin
         image: jellyfin/jellyfin:12.3@sha256:2038fe038ab3876a80f6e7b7e0aef6607b032c7dc0c9b3ad3296d0b2eba3bbb5
@@ -70,6 +72,7 @@ spec:
       - name: jellyfin-hardware
         hostPath:
           path: /dev/dri
+          type: Directory
 ---
 apiVersion: v1
 kind: Service
